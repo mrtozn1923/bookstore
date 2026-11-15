@@ -97,8 +97,14 @@ switch (args.FirstOrDefault())
     case "tls":
         await SecurityDemo.TlsAsync(connectionString, Environment.GetEnvironmentVariable("BOOKSTORE_PG_ROOT_CERT"));
         break;
+    case "read-your-writes":
+        await ReplicaDemo.ReadYourWritesAsync(connectionString,
+            Environment.GetEnvironmentVariable("BOOKSTORE_PG_STANDBY")
+                ?? throw new InvalidOperationException("Set the BOOKSTORE_PG_STANDBY environment variable."));
+        break;
     default:
         Console.WriteLine("usage: dotnet run -- connections | pool | ef-script | bestsellers | write-skew | queue | advisory | ef-retry\n" +
-            "       defaults | types | enum | copy | prepare | listen | otel | ef-seed | ef-query | ef-concurrency | tls");
+            "       defaults | types | enum | copy | prepare | listen | otel | ef-seed | ef-query | ef-concurrency | tls\n" +
+            "       read-your-writes");
         break;
 }
