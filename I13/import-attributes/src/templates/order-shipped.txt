@@ -1,0 +1,1 @@
+Hello {{customer}}, your order {{orderId}} is on its way.

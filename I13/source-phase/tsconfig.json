@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "lib": ["esnext", "dom"],
+    "types": [],
+    "noEmit": true
+  },
+  "include": ["src"]
+}
