@@ -3,6 +3,14 @@
   <p>{{ book.title }}: {{ book.price }} TRY</p>
   <p>Campaign price: <app-price-tag [price]="book.price" [discount]="10" /></p>
 }
+@boundary {
+  <app-review-summary [feed]="feed()" />
+} @error {
+  <p class="review-summary" role="alert">
+    Ratings are unavailable right now.
+    <button type="button" (click)="retry($reset)">Try again</button>
+  </p>
+}
 <nav>
   <a routerLink="summary" routerLinkActive="active">Summary</a>
   <a routerLink="reviews" routerLinkActive="active">Reviews</a>

@@ -35,6 +35,11 @@ export const routes: Routes = [
     loadComponent: () => import('./about/about.component').then(m => m.AboutComponent),
     title: 'About'
   },
+  {
+    path: 'bulk-order',
+    loadComponent: () => import('./bulk-order/bulk-order.component').then(m => m.BulkOrderComponent),
+    title: 'Bulk order'
+  },
   { path: 'cart', component: CartComponent, title: 'Cart' },
   { path: 'login', component: LoginComponent },
   {
