@@ -7,12 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NRedisStack" Version="1.8.0" />
+    <PackageReference Include="NRedisStack" Version="1.9.0" />
     <PackageReference Include="OpenTelemetry.Exporter.Console" Version="1.21.0" />
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
     <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
     <PackageReference Include="OpenTelemetry.Instrumentation.StackExchangeRedis" Version="1.20.1-beta.1" />
-    <PackageReference Include="StackExchange.Redis" Version="3.4.35" />
+    <PackageReference Include="StackExchange.Redis" Version="3.6.0" />
   </ItemGroup>
 
 </Project>

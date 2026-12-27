@@ -2,7 +2,7 @@
 name: bookstore-redis-lab
 services:
   redis:
-    image: redis:8
+    image: redis:8.12
     # post 12: AOF next to RDB, a memory limit, and noeviction (streams and queues must never be evicted)
     command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "noeviction"]
     ports:
@@ -11,7 +11,7 @@ services:
     volumes:
       - redis-data:/data
   valkey:
-    image: valkey/valkey:9
+    image: valkey/valkey:9.2
     ports:
       - "127.0.0.1:6380:6379"
     volumes:

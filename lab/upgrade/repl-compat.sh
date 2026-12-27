@@ -9,11 +9,12 @@ pair() {
   link=$(docker exec bookstore-replica redis-cli INFO replication | grep master_link_status | tr -d '\r')
   val=$(docker exec bookstore-replica redis-cli GET bookstore:order:id-seq)
   err=$(docker logs bookstore-replica 2>&1 | grep -iE "can.t handle|wrong signature|unexpected|failed" | grep -v -i config | tail -1 | cut -d' ' -f5-)
-  printf '%-16s -> %-16s %s, GET=%s %s\n' "$1" "$2" "$link" "${val:-nil}" "$err"
+  printf '%-18s -> %-18s %s, GET=%s %s\n' "$1" "$2" "$link" "${val:-nil}" "$err"
   docker rm -f bookstore-primary bookstore-replica >/dev/null
 }
-pair redis:7-alpine redis:8
-pair redis:7.2 valkey/valkey:9
-pair redis:8 valkey/valkey:9
-pair redis:8 redis:7-alpine
+pair redis:7-alpine redis:8.12
+pair redis:8.10.5 redis:8.12
+pair redis:8.12 redis:8.10.5
+pair redis:7.2 valkey/valkey:9.2
+pair redis:8.12 valkey/valkey:9.2
 docker network rm bookstore-net >/dev/null

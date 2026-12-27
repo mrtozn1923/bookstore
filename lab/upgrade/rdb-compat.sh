@@ -17,14 +17,12 @@ pair() {
     result="FAILED: $(docker logs bookstore-rdb-dst 2>&1 | grep -E '#' | grep -v -i 'config' | head -1 | cut -d' ' -f5-)"
   fi
   docker rm -f bookstore-rdb-dst >/dev/null
-  printf '%-16s -> %-16s %s  %s\n' "$src" "$dst" "$header" "$result"
+  printf '%-18s -> %-18s %s  %s\n' "$src" "$dst" "$header" "$result"
 }
-pair redis:7.2 redis:8
-pair redis:7-alpine redis:8
-pair redis:8 redis:7-alpine
-pair redis:7.2 valkey/valkey:9
-pair redis:7-alpine valkey/valkey:9
-pair redis:8 valkey/valkey:9
-pair valkey/valkey:9 redis:8
-pair valkey/valkey:9 redis:7.2
+pair redis:7-alpine redis:8.12
+pair redis:8.10.5 redis:8.12
+pair redis:8.12 redis:8.10.5
+pair redis:7.2 valkey/valkey:9.2
+pair redis:8.12 valkey/valkey:9.2
+pair valkey/valkey:9.2 redis:8.12
 rm -rf $W

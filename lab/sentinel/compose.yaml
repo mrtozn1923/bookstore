@@ -2,7 +2,7 @@
 name: bookstore-sentinel
 services:
   sentinel:
-    image: redis:8
+    image: redis:8.12
     entrypoint: ["sh", "/lab/start.sh"]
     ports:
       - "127.0.0.1:6390-6391:6390-6391"
