@@ -12,6 +12,7 @@ public class BookstoreContext(DbContextOptions<BookstoreContext> options) : DbCo
     public DbSet<Customer> Customers => Set<Customer>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<SupplierPrice> SupplierPrices => Set<SupplierPrice>();
     public DbSet<BookSalesSummary> BookSalesSummaries => Set<BookSalesSummary>();
 
     public IQueryable<BestSeller> BestSellers(DateTime since)

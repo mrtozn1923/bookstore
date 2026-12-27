@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Bookstore.Data\Bookstore.Data.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Experimental APIs: EF9105 = vector index and VECTOR_SEARCH, EF9106 = JSON_CONTAINS -->
+    <NoWarn>$(NoWarn);EF9105;EF9106</NoWarn>
+  </PropertyGroup>
+
+</Project>
