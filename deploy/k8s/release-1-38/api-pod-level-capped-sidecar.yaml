@@ -1,0 +1,21 @@
+# shared budget, but the sidecar cannot eat the API's share
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-pod-level-capped
+  namespace: bookstore
+spec:
+  resources:
+    requests: { cpu: "1", memory: 512Mi }
+    limits: { cpu: "2", memory: 512Mi }
+  containers:
+    - name: api
+      image: bookstore-api:1.38-lab
+      env:
+        - name: DOTNET_GCHeapHardLimitPercent
+          value: "3C" # 0x3C = 60
+    - name: log-shipper
+      image: busybox:1.37
+      command: ["sh", "-c", "trap 'exit 0' TERM; sleep infinity & wait"]
+      resources:
+        limits: { memory: 128Mi }

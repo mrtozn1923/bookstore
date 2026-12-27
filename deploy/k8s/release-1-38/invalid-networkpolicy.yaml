@@ -1,0 +1,6 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: allow-office, namespace: bookstore }
+spec:
+  podSelector: {}
+  ingress: [{ from: [{ ipBlock: { cidr: 192.0.2.8/24 } }] }]

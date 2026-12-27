@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-stop-signal
+  namespace: bookstore
+spec:
+  os:
+    name: linux
+  containers:
+    - name: api
+      image: bookstore-api:1.38-lab
+      lifecycle:
+        stopSignal: SIGQUIT

@@ -1,0 +1,16 @@
+# one budget for the whole pod, shared by its containers
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-pod-level
+  namespace: bookstore
+spec:
+  resources:
+    requests: { cpu: "1", memory: 512Mi }
+    limits: { cpu: "2", memory: 512Mi }
+  containers:
+    - name: api
+      image: bookstore-api:1.38-lab
+    - name: log-shipper
+      image: busybox:1.37
+      command: ["sh", "-c", "trap 'exit 0' TERM; sleep infinity & wait"]

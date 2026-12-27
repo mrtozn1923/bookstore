@@ -1,0 +1,16 @@
+# port 8081 speaks cleartext HTTP/2 only (Kestrel HttpProtocols.Http2)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-h2c
+  namespace: bookstore
+spec:
+  containers:
+    - name: api
+      image: bookstore-api:1.38-lab
+      readinessProbe:
+        periodSeconds: 5
+        httpGet:
+          path: /health/live
+          port: 8081
+          protocol: HTTP2
