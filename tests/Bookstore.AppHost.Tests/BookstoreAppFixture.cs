@@ -39,7 +39,7 @@ public abstract class BookstoreAppFixture(params string[] notNeeded) : IAsyncLif
         }
 
         // A small catalog is enough for tests; seeding 200,000 books is not
-        builder.CreateResourceBuilder<ProjectResource>("migrations").WithEnvironment("Seed__GeneratedBooks", "0");
+        builder.CreateResourceBuilder<IResourceWithEnvironment>("migrations").WithEnvironment("Seed__GeneratedBooks", "0");
         Configure(builder);
 
         App = await builder.BuildAsync(cts.Token);

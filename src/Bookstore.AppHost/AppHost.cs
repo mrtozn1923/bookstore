@@ -1,3 +1,4 @@
+using Aspire.Hosting.Dotnet;
 using Aspire.Hosting.JavaScript;
 
 IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(args);
@@ -34,12 +35,12 @@ IResourceBuilder<RabbitMQServerResource> messaging = builder.AddRabbitMQ("messag
     .WithContainerName("aspire-rabbitmq")
     .WithManagementPlugin();
 
-IResourceBuilder<ProjectResource> migrations = builder.AddProject<Projects.Bookstore_MigrationService>("migrations")
+IResourceBuilder<DotnetProjectResource> migrations = builder.AddDotnetProject("migrations", "../Bookstore.MigrationService/Bookstore.MigrationService.csproj")
     .WithReference(bookstoreDb)
     .WaitFor(bookstoreDb);
 
 // Redis and Keycloak are references but not WaitFor: the catalog reads without them
-IResourceBuilder<ProjectResource> catalog = builder.AddProject<Projects.Bookstore_Api>("catalog")
+IResourceBuilder<DotnetProjectResource> catalog = builder.AddDotnetProject("catalog", "../Bookstore.Api/Bookstore.Api.csproj")
     .WithReference(bookstoreDb)
     .WithReference(redis)
     .WaitForCompletion(migrations)
@@ -70,18 +71,18 @@ else
     catalog.WithEnvironment("Keycloak__Authority", builder.AddParameter("keycloak-authority"));
 }
 
-IResourceBuilder<ProjectResource> ordering = builder.AddProject<Projects.Bookstore_Ordering_Api>("ordering")
+IResourceBuilder<DotnetProjectResource> ordering = builder.AddDotnetProject("ordering", "../Bookstore.Ordering.Api/Bookstore.Ordering.Api.csproj")
     .WithReference(catalog)
     .WithReference(messaging)
     .WaitFor(catalog)
     .WaitFor(messaging)
     .WithHttpHealthCheck("/health");
 
-builder.AddProject<Projects.Bookstore_Inventory>("inventory")
+builder.AddDotnetProject("inventory", "../Bookstore.Inventory/Bookstore.Inventory.csproj")
     .WithReference(messaging)
     .WaitFor(messaging);
 
-IResourceBuilder<ProjectResource> gateway = builder.AddProject<Projects.Bookstore_Gateway>("gateway")
+IResourceBuilder<DotnetProjectResource> gateway = builder.AddDotnetProject("gateway", "../Bookstore.Gateway/Bookstore.Gateway.csproj")
     .WithReference(catalog)
     .WithReference(ordering)
     .WithExternalHttpEndpoints()

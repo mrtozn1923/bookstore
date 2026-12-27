@@ -7,7 +7,7 @@ public sealed class CatalogFixture() : BookstoreAppFixture("redis", "messaging",
     // Redis stays stopped, but its address would still be the DCP proxy, which accepts and never answers.
     // An empty connection string switches the catalog to its in-memory output cache.
     protected override void Configure(IDistributedApplicationTestingBuilder builder) =>
-        builder.CreateResourceBuilder<ProjectResource>("catalog").WithEnvironment("ConnectionStrings__redis", "");
+        builder.CreateResourceBuilder<IResourceWithEnvironment>("catalog").WithEnvironment("ConnectionStrings__redis", "");
 
     protected override async Task WaitUntilReadyAsync(DistributedApplication app, CancellationToken ct)
     {
