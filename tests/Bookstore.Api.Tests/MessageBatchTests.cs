@@ -114,8 +114,8 @@ public sealed class MessageBatchTests
     {
         TokenUsage usage = new(1_000_000, 1_000_000, 0, 0, 0);
 
-        // Sonnet 5.5: $2 + $10 standard, $1 + $5 in a batch.
-        Assert.Equal(12.00m, ClaudePricing.EstimateUsd("claude-sonnet-5-5", usage));
-        Assert.Equal(6.00m, ClaudePricing.EstimateUsd("claude-sonnet-5-5", usage, batch: true));
+        // Sonnet 5.6: $2 + $10 standard, $1 + $5 in a batch.
+        Assert.Equal(12.00m, ClaudePricing.EstimateUsd("claude-sonnet-5-6", usage));
+        Assert.Equal(6.00m, ClaudePricing.EstimateUsd("claude-sonnet-5-6", usage, batch: true));
     }
 }

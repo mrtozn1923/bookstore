@@ -9,7 +9,7 @@ public sealed class ManagedAgentsTests
     // The documented create-agent response, with our name and model.
     private const string CreatedAgent = """
         {"id":"agent_01HqR2k7vXbZ9mNpL3wYcT8f","type":"agent","name":"Bookstore issue digest",
-         "model":{"id":"claude-sonnet-5-5","effort":{"type":"medium"},"speed":"standard"},
+         "model":{"id":"claude-sonnet-5-6","effort":{"type":"medium"},"speed":"standard"},
          "system":"You write a short morning digest of Bookstore's open issues.","description":null,
          "tools":[{"type":"agent_toolset_20260401","default_config":{"permission_policy":{"type":"always_allow"}}}],
          "skills":[],"mcp_servers":[],"multiagent":null,"metadata":{},"version":1,

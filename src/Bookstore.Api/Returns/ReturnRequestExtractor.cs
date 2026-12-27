@@ -10,13 +10,16 @@ public sealed record ExtractionResult(ReturnRequestDraft? Draft, ReplyOutcome Ou
 
 public sealed class ReturnRequestExtractor(IAnthropicClient claude, IOptions<ClaudeOptions> options)
 {
+    // The SDK does not retry a 200 response; one more attempt, then a person looks at the request.
+    public const int MaxAttempts = 2;
+
     private const string SystemPrompt = """
         You turn a customer's free-text return request for Bookstore, an online bookstore, into the given JSON structure.
         Use only what the customer wrote. If the order number is not in the text, use null; never invent one.
         Urgency is high only if the customer mentions a deadline or a damaged gift.
         """;
 
-    // Built once: the API compiles the schema into a grammar and caches it for 24 hours.
+    // Built once: every change to the schema, descriptions included, makes the API compile it again.
     private static readonly JsonOutputFormat Format = new() { Schema = ClaudeJsonSchema.AsSchemaDictionary<ReturnRequestDraft>() };
 
     public MessageCreateParams BuildRequest(string customerText) => new()
@@ -30,23 +33,32 @@ public sealed class ReturnRequestExtractor(IAnthropicClient claude, IOptions<Cla
 
     public async Task<ExtractionResult> ExtractAsync(string customerText, CancellationToken cancellationToken)
     {
-        Message message = await claude.Messages.Create(BuildRequest(customerText), cancellationToken);
-        ClaudeReply reply = ClaudeReplyReader.Read(message);
+        MessageCreateParams request = BuildRequest(customerText);
+        ClaudeReply reply = ClaudeReplyReader.Read(await claude.Messages.Create(request, cancellationToken));
+        TokenUsage usage = reply.Usage;
 
-        // Refusal and max_tokens can leave text that does not match the schema; do not parse it.
+        for (int attempt = 2; reply.Outcome == ReplyOutcome.SchemaFailed && attempt <= MaxAttempts; attempt++)
+        {
+            // Send the same request again; the failed answer is not part of it.
+            reply = ClaudeReplyReader.Read(await claude.Messages.Create(request, cancellationToken));
+            // The failed attempt is billed too.
+            usage += reply.Usage;
+        }
+
+        // Refusal, max_tokens and schema_enforcement_failed can leave text that does not match the schema; do not parse it.
         if (reply.Outcome != ReplyOutcome.Complete)
         {
-            return new ExtractionResult(null, reply.Outcome, $"No structured output ({reply.Outcome}).", reply.Usage);
+            return new ExtractionResult(null, reply.Outcome, $"No structured output ({reply.Outcome}).", usage);
         }
 
         try
         {
-            ReturnRequestDraft? draft = JsonSerializer.Deserialize<ReturnRequestDraft>(reply.Text, ClaudeJsonSchema.SerializerOptions);
-            return new ExtractionResult(draft, reply.Outcome, draft is null ? "Empty output." : null, reply.Usage);
+            ReturnRequestDraft? draft = JsonSerializer.Deserialize<ReturnRequestDraft>(reply.LastText, ClaudeJsonSchema.SerializerOptions);
+            return new ExtractionResult(draft, reply.Outcome, draft is null ? "Empty output." : null, usage);
         }
         catch (JsonException ex)
         {
-            return new ExtractionResult(null, reply.Outcome, $"Output did not deserialize: {ex.Message}", reply.Usage);
+            return new ExtractionResult(null, reply.Outcome, $"Output did not deserialize: {ex.Message}", usage);
         }
     }
 }

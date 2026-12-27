@@ -24,7 +24,7 @@ public sealed class SkillsAndMcpTests
         """;
 
     private const string Paused = """
-        {"id":"msg_report_1","type":"message","role":"assistant","model":"claude-sonnet-5-5",
+        {"id":"msg_report_1","type":"message","role":"assistant","model":"claude-sonnet-5-6",
          "container":{"id":"container_report_test","expires_at":"2026-11-15T09:10:00Z"},
          "content":[{"type":"server_tool_use","id":"srvtoolu_01B3C4D5E6F7G8H9I0J1K2L3","name":"bash_code_execution",
                      "input":{"command":"python /tmp/build_report.py"}}],
@@ -32,7 +32,7 @@ public sealed class SkillsAndMcpTests
         """;
 
     private const string Finished = """
-        {"id":"msg_report_2","type":"message","role":"assistant","model":"claude-sonnet-5-5",
+        {"id":"msg_report_2","type":"message","role":"assistant","model":"claude-sonnet-5-6",
          "container":{"id":"container_report_test","expires_at":"2026-11-15T09:15:00Z"},
          "content":[
            {"type":"bash_code_execution_tool_result","tool_use_id":"srvtoolu_01B3C4D5E6F7G8H9I0J1K2L3",

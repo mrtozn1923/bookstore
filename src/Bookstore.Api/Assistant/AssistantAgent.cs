@@ -15,6 +15,9 @@ public sealed class AssistantAgent(
     ILogger<AssistantAgent> logger)
 {
     public const int MaxRounds = 5;
+    public const int MaxSchemaFailures = 2;
+
+    private const string GiveUpText = "I could not finish this request. A team member will help you.";
 
     public const string SystemPrompt = """
         You are the shopping assistant of Bookstore, an online bookstore. Answer in the customer's language.
@@ -39,6 +42,7 @@ public sealed class AssistantAgent(
         List<MessageParam> messages = [new UserMessageParam { Content = question }];
         List<string> toolCalls = [];
         long input = 0, output = 0, cacheRead = 0, cacheWrite = 0;
+        int schemaFailures = 0;
 
         for (int round = 1; round <= MaxRounds; round++)
         {
@@ -49,6 +53,18 @@ public sealed class AssistantAgent(
             cacheRead += reply.Usage.CacheRead;
             cacheWrite += reply.Usage.CacheWrite;
             TokenUsage usage = new(input, output, cacheRead, cacheWrite, 0);
+
+            if (reply.Outcome == ReplyOutcome.SchemaFailed)
+            {
+                // Nothing in this response is run or added to the history; the next round sends the same request.
+                logger.LogWarning("Round {Round}: schema_enforcement_failed", round);
+                if (++schemaFailures < MaxSchemaFailures)
+                {
+                    continue;
+                }
+
+                return new AgentAnswer(GiveUpText, reply.Outcome, round, toolCalls, usage);
+            }
 
             if (reply.Outcome is not (ReplyOutcome.NeedsTools or ReplyOutcome.Paused))
             {
@@ -80,7 +96,7 @@ public sealed class AssistantAgent(
         }
 
         logger.LogWarning("Stopped after {MaxRounds} rounds", MaxRounds);
-        return new AgentAnswer("I could not finish this request. A team member will help you.", ReplyOutcome.Unknown,
+        return new AgentAnswer(GiveUpText, ReplyOutcome.Unknown,
             MaxRounds, toolCalls, new TokenUsage(input, output, cacheRead, cacheWrite, 0));
     }
 }

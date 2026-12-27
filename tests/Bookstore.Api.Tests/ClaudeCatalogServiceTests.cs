@@ -12,9 +12,9 @@ public sealed class ClaudeCatalogServiceTests
     [Fact]
     public void BuildRequest_UsesConfiguredModelAndLimit()
     {
-        MessageCreateParams request = ClaudeCatalogService.BuildRequest(Dune, new ClaudeOptions { Model = "claude-sonnet-5-5", MaxTokens = 300 });
+        MessageCreateParams request = ClaudeCatalogService.BuildRequest(Dune, new ClaudeOptions { Model = "claude-sonnet-5-6", MaxTokens = 300 });
 
-        Assert.Equal("claude-sonnet-5-5", request.Model.Raw());
+        Assert.Equal("claude-sonnet-5-6", request.Model.Raw());
         Assert.Equal(300, request.MaxTokens);
         Assert.Single(request.Messages);
     }

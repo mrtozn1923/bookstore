@@ -56,6 +56,7 @@ public sealed class SalesReportService(
         {
             Model = settings.Model,
             MaxTokens = 8192,
+            OutputConfig = new BetaOutputConfig { Effort = settings.Effort },
             // After the first request the same container keeps the files of this turn; ID = null would send "id": null.
             Container = containerId is null ? container : container with { ID = containerId },
             Messages = messages,

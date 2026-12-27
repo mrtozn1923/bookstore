@@ -3,7 +3,8 @@ using Anthropic.Models.Messages;
 
 namespace Bookstore.Api.Support;
 
-public sealed record Conversation(IReadOnlyList<MessageParam> Messages, string? LastMessageId)
+// PromptVersion says which system prompt the saved thinking blocks were produced with.
+public sealed record Conversation(IReadOnlyList<MessageParam> Messages, string? LastMessageId, string? PromptVersion = null)
 {
     public static Conversation Empty { get; } = new([], null);
 }

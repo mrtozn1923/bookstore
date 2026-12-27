@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using Anthropic;
 using Anthropic.Models.Messages;
 using Bookstore.Api.Ai;
@@ -26,7 +28,15 @@ public sealed class SupportChatService(
     // Room for adaptive thinking plus a 120-word answer; thinking counts toward max_tokens.
     public const int MaxTokens = 2048;
 
+    // A conversation is cut once it passes MaxTurns, and then KeepTurns customer turns stay.
+    public const int MaxTurns = 40;
+    public const int KeepTurns = 10;
+
     private const string RefusalText = "I can't help with this request here. A member of our support team will contact you.";
+
+    // Changes whenever the system prompt or the policy text changes, for example with a deployment.
+    private readonly string _promptVersion =
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(SystemPrompt + knowledge.Text)))[..12];
 
     public static MessageCreateParams BuildRequest(
         IReadOnlyList<MessageParam> history,
@@ -59,11 +69,21 @@ public sealed class SupportChatService(
         return request with { Diagnostics = new DiagnosticsParam { PreviousMessageID = previousMessageId } };
     }
 
+    private IReadOnlyList<MessageParam> PrepareHistory(Conversation conversation)
+    {
+        // The old thinking blocks belong to another system prompt: keep the turns, drop the thinking once.
+        IReadOnlyList<MessageParam> messages = conversation.PromptVersion == _promptVersion
+            ? conversation.Messages
+            : ConversationHistory.WithoutThinking(conversation.Messages);
+
+        return ConversationHistory.Trim(messages, MaxTurns, KeepTurns);
+    }
+
     public async Task<SupportAnswer> SendAsync(
         Guid conversationId, string customerText, string? operatorNote, CancellationToken cancellationToken)
     {
         Conversation conversation = conversations.Get(conversationId);
-        List<MessageParam> history = [.. conversation.Messages, new UserMessageParam { Content = customerText }];
+        List<MessageParam> history = [.. PrepareHistory(conversation), new UserMessageParam { Content = customerText }];
 
         if (operatorNote is not null)
         {
@@ -86,7 +106,7 @@ public sealed class SupportChatService(
             case ReplyOutcome.Complete:
             case ReplyOutcome.Truncated:
                 history.Add(new AssistantMessageParam { Content = reply.AssistantContent.ToList() });
-                conversations.Save(conversationId, new Conversation(history, message.ID));
+                conversations.Save(conversationId, new Conversation(history, message.ID, _promptVersion));
                 string text = reply.Outcome == ReplyOutcome.Truncated ? reply.Text + " [...]" : reply.Text;
                 return new SupportAnswer(text, reply.Outcome, reply.Usage);
 

@@ -57,18 +57,21 @@ List<EvalCase> cases = JsonSerializer.Deserialize<List<EvalCase>>(
     File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "returns-eval.json")),
     new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
 
-// Each row is one configuration; Haiku 5.5 also runs once with thinking turned off.
+// Each row is one configuration. The 5.5 rows are what runs today; the 5.6 rows are the candidates.
 (string Model, Effort Effort, ThinkingConfigParam? Thinking)[] grid =
 [
     ("claude-haiku-5-5", Effort.Low, new ThinkingConfigDisabled()),
     ("claude-haiku-5-5", Effort.Low, null),
     ("claude-haiku-5-5", Effort.Medium, null),
-    ("claude-sonnet-5-5", Effort.Low, null),
-    ("claude-sonnet-5-5", Effort.Medium, null),
+    ("claude-sonnet-5-5", Effort.Low, new ThinkingConfigBetweenTools()),
     ("claude-sonnet-5-5", Effort.High, null),
-    ("claude-opus-5-5", Effort.Low, null),
+    ("claude-sonnet-5-6", Effort.Low, null),
+    ("claude-sonnet-5-6", Effort.Medium, null),
+    ("claude-sonnet-5-6", Effort.High, null),
     ("claude-opus-5-5", Effort.Medium, null),
-    ("claude-opus-5-5", Effort.High, null),
+    ("claude-opus-5-6", Effort.Low, null),
+    ("claude-opus-5-6", Effort.Medium, null),
+    ("claude-opus-5-6", Effort.High, null),
 ];
 
 using AnthropicClient client = new();

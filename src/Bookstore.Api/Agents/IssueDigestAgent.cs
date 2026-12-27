@@ -30,7 +30,7 @@ public sealed class IssueDigestAgent(IAnthropicClient claude, IAgentRegistry reg
     public static AgentCreateParams BuildAgent() => new()
     {
         Name = "Bookstore issue digest",
-        Model = BetaManagedAgentsModel.ClaudeSonnet5_5,
+        Model = BetaManagedAgentsModel.ClaudeSonnet5_6,
         System = """
             You write a short morning digest of Bookstore's open issues for the development team.
             Group the issues by area (catalog, ordering, payments, support), list what changed since yesterday,

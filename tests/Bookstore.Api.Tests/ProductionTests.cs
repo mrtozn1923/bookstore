@@ -155,9 +155,9 @@ public sealed class ProductionTests
         listener.Start();
         using ClaudeUsageMeter meter = new(TestMeters.Factory);
 
-        decimal usd = meter.Record("support", "claude-sonnet-5-5", new TokenUsage(1_000_000, 100_000, 0, 0, 0));
+        decimal usd = meter.Record("support", "claude-sonnet-5-6", new TokenUsage(1_000_000, 100_000, 0, 0, 0));
 
-        // Sonnet 5.5: $2 input + 0.1 x $10 output.
+        // Sonnet 5.6: $2 input + 0.1 x $10 output.
         Assert.Equal(3.00m, usd);
         Assert.Contains(("bookstore.claude.cost", 3.0, "support"), measurements);
 

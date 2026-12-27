@@ -40,8 +40,8 @@ public sealed class ClaudePricingTests
     [Fact]
     public void EstimateUsd_UsesBaseInputAndOutputPrices()
     {
-        // 1M input + 1M output on Sonnet 5.5: $2 + $10.
-        decimal cost = ClaudePricing.EstimateUsd("claude-sonnet-5-5", new TokenUsage(1_000_000, 1_000_000, 0, 0, 0));
+        // 1M input + 1M output on Sonnet 5.6: $2 + $10.
+        decimal cost = ClaudePricing.EstimateUsd("claude-sonnet-5-6", new TokenUsage(1_000_000, 1_000_000, 0, 0, 0));
         Assert.Equal(12.00m, cost);
     }
 

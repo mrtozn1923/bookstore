@@ -1,10 +1,15 @@
+using Anthropic.Models.Beta.Messages;
+
 namespace Bookstore.Api.Reports;
 
 public sealed class SalesReportOptions
 {
     public const string SectionName = "SalesReport";
 
-    public string Model { get; set; } = "claude-sonnet-5-5";
+    public string Model { get; set; } = "claude-sonnet-5-6";
+
+    // Sent on every request: the model's own default was high on Sonnet 5.5 and is medium on Sonnet 5.6.
+    public Effort Effort { get; set; } = Effort.Medium;
 
     // skill_... id of the uploaded bookstore-report skill (SkillUploader). Empty: only the Anthropic xlsx skill.
     public string? ConventionsSkillId { get; set; }

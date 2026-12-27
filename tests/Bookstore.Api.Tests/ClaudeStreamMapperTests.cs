@@ -11,7 +11,7 @@ public sealed class ClaudeStreamMapperTests
     // The "Basic streaming request" response from the streaming page (ping left out).
     private static readonly string[] DocumentedEvents =
     [
-        """{"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}""",
+        """{"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}""",
         """{"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}""",
         """{"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "Hello"}}""",
         """{"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "!"}}""",

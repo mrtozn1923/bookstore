@@ -106,9 +106,9 @@ public sealed class PromptCachingTests
     [Fact]
     public void EstimateUsd_PricesCacheReadsAndOneHourWrites()
     {
-        // Sonnet 5.5: cache read $0.10, 5m write $2.50, 1h write $4 per million tokens.
-        decimal reads = ClaudePricing.EstimateUsd("claude-sonnet-5-5", new TokenUsage(0, 0, 1_000_000, 0, 0));
-        decimal oneHourWrites = ClaudePricing.EstimateUsd("claude-sonnet-5-5",
+        // Sonnet 5.6: cache read $0.10, 5m write $2.50, 1h write $4 per million tokens.
+        decimal reads = ClaudePricing.EstimateUsd("claude-sonnet-5-6", new TokenUsage(0, 0, 1_000_000, 0, 0));
+        decimal oneHourWrites = ClaudePricing.EstimateUsd("claude-sonnet-5-6",
             new TokenUsage(0, 0, 0, CacheWrite: 1_000_000, 0, CacheWrite1h: 1_000_000));
 
         Assert.Equal(0.10m, reads);
@@ -120,9 +120,9 @@ public sealed class PromptCachingTests
     {
         CacheScenario scenario = new(PrefixTokens: 40_000, SuffixTokens: 600, OutputTokens: 250, Requests: 1_000, CacheWrites: 1);
 
-        decimal none = PromptCacheCostModel.WithoutCache("claude-sonnet-5-5", scenario);
-        decimal cached = PromptCacheCostModel.WithCache("claude-sonnet-5-5", scenario);
-        decimal broken = PromptCacheCostModel.WithCache("claude-sonnet-5-5", scenario with { CacheWrites = 1_000 });
+        decimal none = PromptCacheCostModel.WithoutCache("claude-sonnet-5-6", scenario);
+        decimal cached = PromptCacheCostModel.WithCache("claude-sonnet-5-6", scenario);
+        decimal broken = PromptCacheCostModel.WithCache("claude-sonnet-5-6", scenario with { CacheWrites = 1_000 });
 
         Assert.Equal(83.70m, none);
         Assert.Equal(7.796m, cached);
