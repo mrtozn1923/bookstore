@@ -1,0 +1,13 @@
+@use "sass:list";
+
+$cover: list.slash(2, 3);
+$size: 1.125rem;
+$line-height: 1.4;
+
+.book-cover {
+    aspect-ratio: $cover;
+}
+
+.book-title {
+    font: 600 #{$size} / #{$line-height} system-ui;
+}

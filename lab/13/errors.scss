@@ -1,0 +1,19 @@
+@use "sass:color";
+
+$page: 1200px;
+$sidebar: 280px;
+$brand: #b45309;
+
+.checkout {
+    // is it a subtraction or two values?
+    inline-size: $page -$sidebar;
+    --brand-red: #{color.red($brand)};
+}
+
+[data-sale]article {
+    color: $brand;
+}
+
+.book-list > {
+    margin: 0;
+}

@@ -1,0 +1,8 @@
+$brand: #b45309;
+$gap: 12px;
+
+.order-summary {
+    padding: $gap / 2;
+    border: 1px solid;
+    border-color: darken($brand, 10%);
+}

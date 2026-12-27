@@ -17,8 +17,13 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "sass": "1.108.2",
+    "sass": "2.3.0",
     "sass-true": "10.1.0",
     "vitest": "5.1.0"
+  },
+  "overrides": {
+    "vite": {
+      "sass": "$sass"
+    }
   }
 }

@@ -1,0 +1,9 @@
+$stock: 3;
+
+.stock-badge {
+    @if $stock == 0 {
+        color: #b91c1c;
+    } @elseif $stock < 5 {
+        color: #b45309;
+    }
+}

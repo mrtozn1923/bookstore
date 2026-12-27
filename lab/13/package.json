@@ -1,0 +1,15 @@
+{
+  "name": "bookstore-sass-2-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "v1": "node node_modules/sass/sass.js --no-source-map",
+    "v2": "node node_modules/sass2/sass.js --no-source-map",
+    "migrate": "sass-migrator"
+  },
+  "devDependencies": {
+    "sass": "1.109.0",
+    "sass-migrator": "2.7.0",
+    "sass2": "npm:sass@2.3.0"
+  }
+}

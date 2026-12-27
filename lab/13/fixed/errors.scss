@@ -1,0 +1,19 @@
+@use "sass:color";
+
+$page: 1200px;
+$sidebar: 280px;
+$brand: #b45309;
+
+.checkout {
+    // the space on both sides makes it a subtraction
+    inline-size: $page - $sidebar;
+    --brand-red: #{color.channel($brand, "red", $space: rgb)};
+}
+
+article[data-sale] {
+    color: $brand;
+}
+
+.book-list > * {
+    margin: 0;
+}
